@@ -394,7 +394,9 @@ export class NvimView extends ItemView {
 		this.registerDomEvent(ta, "input", (e) => {
 			// Not `instanceof InputEvent`: that is false for events from a pop-out window.
 			const { data, isComposing } = e as Partial<InputEvent>;
-			if (!isComposing && data) this.input(escapeText(data));
+			// Clearing the textarea cancels the composition.
+			if (isComposing) return;
+			if (data) this.input(escapeText(data));
 			ta.value = "";
 		});
 		this.registerDomEvent(ta, "compositionend", (e) => {
